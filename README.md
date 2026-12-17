@@ -43,7 +43,7 @@ Todo o conteúdo do site fica na pasta `content/`:
 ```
 
 ### 2. Colocar ou trocar músicas
-1. As 13 faixas otimizadas e únicas (recortadas nos refrões principais em loop, ~45–48s) usadas por `content/music.json` ficam em `content/audio/`:
+1. As 14 faixas otimizadas e únicas (recortadas nos trechos principais em loop, ~45–48s) usadas por `content/music.json` ficam em `content/audio/`:
    - `01-ela-une-todas-as-coisas.mp3` — *Ela Une Todas as Coisas* (Jorge Vercillo)
    - `02-amante-amado.mp3` — *Amante Amado* (Jorge Ben Jor)
    - `03-cheiro-de-mar.mp3` — *Cheiro de Mar* (José Jr)
@@ -57,7 +57,8 @@ Todo o conteúdo do site fica na pasta `content/`:
    - `13-um-amor-puro.mp3` — *Um Amor Puro (Ao Vivo)* (Djavan)
    - `14-alianca.mp3` — *Aliança* (Tribalistas)
    - `15-the-end-of-the-world.mp3` — *The End of the World* (SIENNA SPIRO)
-2. Para recortar trechos, remover silêncio inicial e normalizar o volume entre todas as faixas automaticamente (com `ffmpeg`), coloque os áudios originais em `content/audio-raw/` (com o prefixo `01-`..`15-`), ajuste `clipStart`/`clipDuration` em `content/music.json` se quiser e rode:
+   - `16-sirens.mp3` — *Sirens* (Ludwig Göransson)
+2. Para recortar trechos, remover silêncio inicial e normalizar o volume entre todas as faixas automaticamente (com `ffmpeg`), coloque os áudios originais em `content/audio-raw/` (com o prefixo `01-`..`16-`), ajuste `clipStart`/`clipDuration` em `content/music.json` se quiser e rode:
 
 ```bash
 pnpm prepare-audio
