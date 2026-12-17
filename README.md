@@ -43,18 +43,16 @@ Todo o conteúdo do site fica na pasta `content/`:
 ```
 
 ### 2. Colocar ou trocar músicas
-1. As 15 faixas otimizadas (recortadas nos refrões principais em loop, ~32–46s) usadas por `content/music.json` ficam em `content/audio/`:
+1. As 13 faixas otimizadas e únicas (recortadas nos refrões principais em loop, ~45–48s) usadas por `content/music.json` ficam em `content/audio/`:
    - `01-ela-une-todas-as-coisas.mp3` — *Ela Une Todas as Coisas* (Jorge Vercillo)
    - `02-amante-amado.mp3` — *Amante Amado* (Jorge Ben Jor)
    - `03-cheiro-de-mar.mp3` — *Cheiro de Mar* (José Jr)
    - `04-eu-te-devoro.mp3` — *Eu Te Devoro* (Djavan)
    - `05-ainda-bem.mp3` — *Ainda Bem* (Marisa Monte)
-   - `06-oceano.mp3` — *Oceano* (Djavan)
    - `07-another-day-in-paradise.mp3` — *Another Day in Paradise* (Phil Collins)
    - `08-voce.mp3` — *Você* (Tim Maia)
    - `09-e-voce.mp3` — *É Você* (Tribalistas)
    - `10-burguesinha.mp3` — *Burguesinha* (Seu Jorge)
-   - `11-eternamente.mp3` — *Eternamente* (Gal Costa)
    - `12-me-namora.mp3` — *Me Namora* (Edu Ribeiro)
    - `13-um-amor-puro.mp3` — *Um Amor Puro (Ao Vivo)* (Djavan)
    - `14-alianca.mp3` — *Aliança* (Tribalistas)

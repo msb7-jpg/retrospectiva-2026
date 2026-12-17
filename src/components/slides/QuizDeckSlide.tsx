@@ -3,13 +3,12 @@ import {
   ArrowRight,
   Check,
   ChevronDown,
-  Lock,
   Maximize2,
   RotateCcw,
   Trophy,
   X,
 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { playCelebrationSfx, playCorrectSfx, playWrongSfx } from '../../lib/sfx';
 import type { QuizQuestion } from '../../types/content';
 import { ConfettiBurst } from '../ConfettiBurst';
@@ -26,7 +25,6 @@ interface QuizDeckSlideProps {
   onResetAll: () => void;
   onContinue: () => void;
   onOpenPhoto?: (photo: LightboxPhoto) => void;
-  nudgeKey?: number;
 }
 
 export function QuizDeckSlide({
@@ -39,13 +37,11 @@ export function QuizDeckSlide({
   onResetAll,
   onContinue,
   onOpenPhoto,
-  nudgeKey = 0,
 }: QuizDeckSlideProps) {
   const [confettiKey, setConfettiKey] = useState(0);
   const [confettiIntensity, setConfettiIntensity] = useState<'normal' | 'high'>('normal');
   const [wrongShakeKey, setWrongShakeKey] = useState(0);
   const [showWrongFlash, setShowWrongFlash] = useState(false);
-  const [nudgeShake, setNudgeShake] = useState(false);
 
   const finished = step >= questions.length;
   const currentQuestion = questions[step];
@@ -61,13 +57,6 @@ export function QuizDeckSlide({
   const totalQuestions = questions.length + (inlineAnswered ? 1 : 0);
   const totalCorrect = deckScore + (inlineAnswered ? inlineScore : 0);
   const scorePct = totalQuestions > 0 ? Math.round((totalCorrect / totalQuestions) * 100) : 0;
-
-  useEffect(() => {
-    if (nudgeKey <= 0 || finished) return;
-    setNudgeShake(true);
-    const t = window.setTimeout(() => setNudgeShake(false), 450);
-    return () => window.clearTimeout(t);
-  }, [nudgeKey, finished]);
 
   const handlePick = (optionIndex: number) => {
     if (!currentQuestion || isAnswered) return;
@@ -281,17 +270,6 @@ export function QuizDeckSlide({
               </motion.div>
             </motion.div>
           </AnimatePresence>
-
-          <motion.div
-            animate={nudgeShake ? { x: [0, -7, 7, -5, 5, 0] } : { x: 0 }}
-            transition={{ duration: 0.36 }}
-            className={`mt-4 flex items-center justify-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] transition-colors ${
-              nudgeShake ? 'text-[#D1655B]' : 'text-[#70645D]/75'
-            }`}
-          >
-            <Lock className="h-3 w-3 text-[#D1655B]" />
-            <span>Conclua o quiz para seguir</span>
-          </motion.div>
         </div>
       ) : (
         <motion.div

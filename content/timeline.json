@@ -62,7 +62,7 @@
     "monthStat": "Junho · 6.303 msgs & 1º dia 18 no chat",
     "title": "Primeira cirurgia que a macaquinha assistiu",
     "caption": "Justo no nosso dia! Te amo",
-    "musicId": "junho",
+    "musicId": "abril",
     "theme": "light",
     "focalPoint": "center"
   },
@@ -74,7 +74,7 @@
     "monthStat": "Julho · mês recorde: 6.788 msgs",
     "title": "Another day at our second home (manhã indo pra praia)",
     "caption": "Cedo, vento bom e aquela animação de quem sabe que o dia vai render.",
-    "musicId": "praia",
+    "musicId": "sofa",
     "theme": "light",
     "focalPoint": "center"
   },
@@ -130,7 +130,7 @@
     "monthTag": "Agosto · Família",
     "title": "Aniversário de Mamã",
     "caption": "Eu tava rindo muito nessa foto, mas era mangando mesmo 😭😭 (fml) e guardando memórias.",
-    "musicId": "outono",
+    "musicId": "aniversario",
     "theme": "light",
     "focalPoint": "center"
   },
@@ -209,7 +209,7 @@
     "monthTag": "Outubro · Dia 18",
     "title": "Comemorando o dia 18",
     "caption": "Porque todo mês merece celebrar a gente.",
-    "musicId": "abril",
+    "musicId": "novembro",
     "theme": "dark",
     "focalPoint": "center"
   },

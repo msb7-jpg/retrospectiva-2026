@@ -7,7 +7,7 @@
     "startTime": 0,
     "endTime": null,
     "clipStart": 82,
-    "clipDuration": 34,
+    "clipDuration": 48,
     "synthMood": "nostalgic"
   },
   {
@@ -18,7 +18,7 @@
     "startTime": 0,
     "endTime": null,
     "clipStart": 140,
-    "clipDuration": 38,
+    "clipDuration": 48,
     "synthMood": "upbeat"
   },
   {
@@ -29,7 +29,7 @@
     "startTime": 0,
     "endTime": null,
     "clipStart": 127,
-    "clipDuration": 42,
+    "clipDuration": 48,
     "synthMood": "warm"
   },
   {
@@ -40,30 +40,8 @@
     "startTime": 0,
     "endTime": null,
     "clipStart": 64,
-    "clipDuration": 46,
+    "clipDuration": 48,
     "synthMood": "romantic"
-  },
-  {
-    "id": "junho",
-    "title": "Ainda Bem",
-    "artist": "Marisa Monte",
-    "file": "05-ainda-bem.mp3",
-    "startTime": 0,
-    "endTime": null,
-    "clipStart": 38,
-    "clipDuration": 32,
-    "synthMood": "romantic"
-  },
-  {
-    "id": "praia",
-    "title": "Oceano",
-    "artist": "Djavan",
-    "file": "06-oceano.mp3",
-    "startTime": 0,
-    "endTime": null,
-    "clipStart": 105,
-    "clipDuration": 34,
-    "synthMood": "warm"
   },
   {
     "id": "sofa",
@@ -73,7 +51,7 @@
     "startTime": 0,
     "endTime": null,
     "clipStart": 148,
-    "clipDuration": 34,
+    "clipDuration": 45,
     "synthMood": "nostalgic"
   },
   {
@@ -84,7 +62,7 @@
     "startTime": 0,
     "endTime": null,
     "clipStart": 54,
-    "clipDuration": 42,
+    "clipDuration": 48,
     "synthMood": "upbeat"
   },
   {
@@ -95,7 +73,7 @@
     "startTime": 0,
     "endTime": null,
     "clipStart": 1,
-    "clipDuration": 45,
+    "clipDuration": 46,
     "synthMood": "nostalgic"
   },
   {
@@ -106,18 +84,18 @@
     "startTime": 0,
     "endTime": null,
     "clipStart": 55,
-    "clipDuration": 38,
+    "clipDuration": 45,
     "synthMood": "upbeat"
   },
   {
     "id": "novembro",
-    "title": "Eternamente",
-    "artist": "Gal Costa",
-    "file": "11-eternamente.mp3",
+    "title": "Ainda Bem",
+    "artist": "Marisa Monte",
+    "file": "05-ainda-bem.mp3",
     "startTime": 0,
     "endTime": null,
-    "clipStart": 134,
-    "clipDuration": 34,
+    "clipStart": 38,
+    "clipDuration": 48,
     "synthMood": "romantic"
   },
   {
@@ -128,7 +106,7 @@
     "startTime": 0,
     "endTime": null,
     "clipStart": 90,
-    "clipDuration": 35,
+    "clipDuration": 46,
     "synthMood": "dreamy"
   },
   {
@@ -139,7 +117,7 @@
     "startTime": 0,
     "endTime": null,
     "clipStart": 81,
-    "clipDuration": 32,
+    "clipDuration": 45,
     "synthMood": "playful"
   },
   {
@@ -150,7 +128,7 @@
     "startTime": 0,
     "endTime": null,
     "clipStart": 85,
-    "clipDuration": 42,
+    "clipDuration": 48,
     "synthMood": "dreamy"
   },
   {
@@ -161,7 +139,7 @@
     "startTime": 0,
     "endTime": null,
     "clipStart": 69,
-    "clipDuration": 34,
+    "clipDuration": 48,
     "synthMood": "romantic"
   }
 ]

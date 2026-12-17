@@ -188,15 +188,6 @@ export function App() {
   const initialPersisted = useMemo(() => readPersistedState(), []);
   const initialUrlIndex = useMemo(() => getInitialUrlSlideIndex(), []);
 
-  const presenceSlideIndex = useMemo(
-    () => SLIDES.findIndex((s) => s.id === 'wrapped-presence'),
-    []
-  );
-  const quizDeckSlideIndex = useMemo(
-    () => SLIDES.findIndex((s) => s.id === 'quiz-deck'),
-    []
-  );
-
   const [gateUnlocked, setGateUnlocked] = useState(
     initialPersisted.passcodeUnlocked
   );
@@ -207,25 +198,18 @@ export function App() {
     initialPersisted.inlineAnswer
   );
   const [presenceRevealed, setPresenceRevealed] = useState<boolean>(
-    initialPersisted.presenceRevealed ||
-      (presenceSlideIndex >= 0 && initialUrlIndex > presenceSlideIndex)
+    initialPersisted.presenceRevealed
   );
   const [quizAnswers, setQuizAnswers] = useState<Record<string, number>>(
     initialPersisted.quizAnswers
   );
   const [quizStep, setQuizStep] = useState<number>(initialPersisted.quizStep);
-  const [bypassedBeforeIndex, setBypassedBeforeIndex] = useState<number>(
-    initialUrlIndex
-  );
 
-  const [gateNudgeKey, setGateNudgeKey] = useState(0);
   const [lightboxPhoto, setLightboxPhoto] = useState<LightboxPhoto | null>(null);
 
   const scrollerRef = useRef<HTMLDivElement | null>(null);
   const slideRefs = useRef<(HTMLDivElement | null)[]>([]);
   const hasRestoredUrlRef = useRef(false);
-  const lastNudgeAtRef = useRef(0);
-  const touchStartYRef = useRef<number | null>(null);
 
   useEffect(() => {
     audioEngine.configure(musicTracks);
@@ -246,43 +230,6 @@ export function App() {
       // Ignore storage quota errors
     }
   }, [inlineAnswer, presenceRevealed, quizAnswers, quizStep, gateUnlocked]);
-
-  const quizDeckFinished = quizStep >= DECK_QUESTIONS.length;
-
-  const isSlideGatePending = useCallback(
-    (slideId: string, idx: number): boolean => {
-      if (idx < bypassedBeforeIndex) return false;
-      if (INLINE_QUESTION && slideId === `inline-${INLINE_QUESTION.id}`) {
-        return inlineAnswer === null;
-      }
-      if (slideId === 'wrapped-presence') {
-        return !presenceRevealed;
-      }
-      if (slideId === 'quiz-deck') {
-        return !quizDeckFinished;
-      }
-      return false;
-    },
-    [bypassedBeforeIndex, inlineAnswer, presenceRevealed, quizDeckFinished]
-  );
-
-  const firstLockedIndex = useMemo(() => {
-    const found = SLIDES.findIndex((s, idx) => isSlideGatePending(s.id, idx));
-    return found === -1 ? SLIDES.length - 1 : found;
-  }, [isSlideGatePending]);
-
-  const isCurrentSlideLocked = useMemo(() => {
-    const current = SLIDES[activeIndex];
-    if (!current) return false;
-    return activeIndex === firstLockedIndex && isSlideGatePending(current.id, activeIndex);
-  }, [activeIndex, firstLockedIndex, isSlideGatePending]);
-
-  const triggerNudge = useCallback(() => {
-    const now = performance.now();
-    if (now - lastNudgeAtRef.current < 450) return;
-    lastNudgeAtRef.current = now;
-    setGateNudgeKey((k) => k + 1);
-  }, []);
 
   // Restore initial URL slide immediately after gate unlocks
   useEffect(() => {
@@ -320,34 +267,22 @@ export function App() {
     window.history.replaceState(null, '', url.toString());
   }, [activeIndex, gateUnlocked]);
 
-  const scrollToSlide = useCallback(
-    (index: number) => {
-      if (index > firstLockedIndex) {
-        triggerNudge();
-        const lockEl = slideRefs.current[firstLockedIndex];
-        lockEl?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        return;
-      }
-      const clamped = Math.max(0, Math.min(SLIDES.length - 1, index));
-      const el = slideRefs.current[clamped];
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    },
-    [firstLockedIndex, triggerNudge]
-  );
+  const scrollToSlide = useCallback((index: number) => {
+    const clamped = Math.max(0, Math.min(SLIDES.length - 1, index));
+    const el = slideRefs.current[clamped];
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, []);
 
   const jumpToAct = useCallback(
     (actIndex: number) => {
       const targetIdx = SLIDES.findIndex((s) => s.actIndex === actIndex);
-      if (targetIdx < 0) return;
-      if (targetIdx > firstLockedIndex) {
-        triggerNudge();
-        return;
+      if (targetIdx >= 0) {
+        scrollToSlide(targetIdx);
       }
-      scrollToSlide(targetIdx);
     },
-    [firstLockedIndex, scrollToSlide, triggerNudge]
+    [scrollToSlide]
   );
 
   // Observe visible slide
@@ -376,73 +311,10 @@ export function App() {
     return () => observer.disconnect();
   }, [gateUnlocked]);
 
-  // Enforce forward scroll lock on wheel, touch, and scroll position
-  useEffect(() => {
-    const scroller = scrollerRef.current;
-    if (!scroller || !gateUnlocked) return;
-
-    const onWheel = (e: WheelEvent) => {
-      if (activeIndex >= firstLockedIndex && e.deltaY > 0) {
-        const currentSlide = SLIDES[firstLockedIndex];
-        if (currentSlide && isSlideGatePending(currentSlide.id, firstLockedIndex)) {
-          e.preventDefault();
-          triggerNudge();
-        }
-      }
-    };
-
-    const onTouchStart = (e: TouchEvent) => {
-      touchStartYRef.current = e.touches[0]?.clientY ?? null;
-    };
-
-    const onTouchMove = (e: TouchEvent) => {
-      if (touchStartYRef.current === null) return;
-      const currentY = e.touches[0]?.clientY;
-      if (currentY === undefined) return;
-      const deltaY = touchStartYRef.current - currentY; // > 0 means swiping up (scrolling down)
-
-      if (activeIndex >= firstLockedIndex && deltaY > 10) {
-        const currentSlide = SLIDES[firstLockedIndex];
-        if (currentSlide && isSlideGatePending(currentSlide.id, firstLockedIndex)) {
-          e.preventDefault();
-          triggerNudge();
-        }
-      }
-    };
-
-    const onScroll = () => {
-      const currentSlide = SLIDES[firstLockedIndex];
-      if (!currentSlide || !isSlideGatePending(currentSlide.id, firstLockedIndex)) {
-        return;
-      }
-      const maxTop = slideRefs.current[firstLockedIndex]?.offsetTop;
-      if (maxTop !== undefined && scroller.scrollTop > maxTop + 2) {
-        scroller.scrollTop = maxTop;
-        triggerNudge();
-      }
-    };
-
-    scroller.addEventListener('wheel', onWheel, { passive: false });
-    scroller.addEventListener('touchstart', onTouchStart, { passive: true });
-    scroller.addEventListener('touchmove', onTouchMove, { passive: false });
-    scroller.addEventListener('scroll', onScroll, { passive: true });
-
-    return () => {
-      scroller.removeEventListener('wheel', onWheel);
-      scroller.removeEventListener('touchstart', onTouchStart);
-      scroller.removeEventListener('touchmove', onTouchMove);
-      scroller.removeEventListener('scroll', onScroll);
-    };
-  }, [activeIndex, firstLockedIndex, gateUnlocked, isSlideGatePending, triggerNudge]);
-
-  // Trigger audio crossfade + preload next track when active slide changes
+  // Trigger audio crossfade (180ms settle debounce) + preload next track
   useEffect(() => {
     const current = SLIDES[activeIndex];
     if (!current) return;
-
-    if (audioUnlocked && current.musicId) {
-      audioEngine.playTrack(current.musicId);
-    }
 
     const nextWithDifferentMusic = SLIDES.slice(activeIndex + 1).find(
       (s) => s.musicId && s.musicId !== current.musicId
@@ -450,6 +322,14 @@ export function App() {
     if (nextWithDifferentMusic) {
       audioEngine.preloadTrack(nextWithDifferentMusic.musicId);
     }
+
+    if (!audioUnlocked || !current.musicId) return;
+
+    const timer = window.setTimeout(() => {
+      audioEngine.playTrack(current.musicId);
+    }, 180);
+
+    return () => window.clearTimeout(timer);
   }, [activeIndex, audioUnlocked]);
 
   // Sync browser chrome / theme-color with active slide palette
@@ -505,9 +385,6 @@ export function App() {
   };
 
   const handleResetQuiz = () => {
-    if (quizDeckSlideIndex >= 0) {
-      setBypassedBeforeIndex((prev) => Math.max(prev, quizDeckSlideIndex));
-    }
     setQuizAnswers({});
     setQuizStep(0);
     setInlineAnswer(null);
@@ -552,7 +429,6 @@ export function App() {
                 actProgress={actProgress}
                 actLabel={currentMeta.actLabel}
                 theme={currentMeta.theme}
-                dimmed={isCurrentSlideLocked}
                 onJumpToAct={jumpToAct}
               />
             )}
@@ -616,7 +492,6 @@ export function App() {
                         onSelectOption={(opt) => setInlineAnswer(opt)}
                         onNext={() => scrollToSlide(idx + 1)}
                         onOpenPhoto={setLightboxPhoto}
-                        nudgeKey={activeIndex === idx ? gateNudgeKey : 0}
                       />
                     </div>
                   );
@@ -642,7 +517,6 @@ export function App() {
                       onRevealSecret={
                         isPresence ? () => setPresenceRevealed(true) : undefined
                       }
-                      nudgeKey={isPresence && activeIndex === idx ? gateNudgeKey : 0}
                     />
                   </div>
                 );
@@ -698,7 +572,6 @@ export function App() {
                       onResetAll={handleResetQuiz}
                       onContinue={() => scrollToSlide(idx + 1)}
                       onOpenPhoto={setLightboxPhoto}
-                      nudgeKey={activeIndex === idx ? gateNudgeKey : 0}
                     />
                   </div>
                 );
@@ -745,7 +618,6 @@ export function App() {
             {activeIndex > 0 && (
               <MusicPill
                 theme={currentMeta.theme}
-                dimmed={isCurrentSlideLocked}
                 pendingTrack={pendingTrack}
                 onUnlockAudio={handleUnlockCurrentAudio}
               />
@@ -774,7 +646,7 @@ export function App() {
           <button
             type="button"
             aria-label="Próximo slide"
-            disabled={activeIndex === SLIDES.length - 1 || isCurrentSlideLocked}
+            disabled={activeIndex === SLIDES.length - 1}
             onClick={() => scrollToSlide(activeIndex + 1)}
             className="flex h-10 w-10 items-center justify-center rounded-full border border-[#221D1A]/12 bg-white/80 text-[#221D1A] shadow-xs transition hover:bg-white disabled:opacity-30"
           >

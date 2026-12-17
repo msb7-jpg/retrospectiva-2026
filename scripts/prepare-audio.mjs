@@ -80,8 +80,8 @@ async function main() {
     filters.push(`atrim=0:${clipDuration}`);
     filters.push('asetpts=PTS-STARTPTS');
     filters.push('loudnorm=I=-16:TP=-1.5:LRA=11');
-    filters.push(`afade=t=in:st=0:d=0.9`);
-    filters.push(`afade=t=out:st=${(clipDuration - 2.0).toFixed(2)}:d=2.0`);
+    filters.push(`afade=t=in:st=0:d=1.2`);
+    filters.push(`afade=t=out:st=${(clipDuration - 2.5).toFixed(2)}:d=2.5`);
 
     const args = ['-y', '-loglevel', 'error'];
     if (clipStart > 0) {
@@ -117,6 +117,15 @@ async function main() {
     console.log(
       `[prepare-audio] ${track.file}: ${formatMb(srcStat.size)} -> ${formatMb(destStat.size)} (${clipDuration}s)`
     );
+  }
+
+  const expectedFiles = new Set(tracks.map((t) => t.file).filter(Boolean));
+  const existingOut = await fs.readdir(outDir);
+  for (const f of existingOut) {
+    if (f.endsWith('.mp3') && !expectedFiles.has(f)) {
+      await fs.unlink(path.join(outDir, f));
+      console.log(`[prepare-audio] Removido arquivo antigo não utilizado: ${f}`);
+    }
   }
 
   console.log(

@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
-import { Check, ChevronDown, Lock, Maximize2, Sparkles, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { Check, ChevronDown, Maximize2, Sparkles, X } from 'lucide-react';
+import { useState } from 'react';
 import { playCorrectSfx, playWrongSfx } from '../../lib/sfx';
 import type { QuizQuestion } from '../../types/content';
 import { ConfettiBurst } from '../ConfettiBurst';
@@ -13,7 +13,6 @@ interface InlineQuizSlideProps {
   onSelectOption: (optionIndex: number) => void;
   onNext: () => void;
   onOpenPhoto?: (photo: LightboxPhoto) => void;
-  nudgeKey?: number;
 }
 
 export function InlineQuizSlide({
@@ -22,7 +21,6 @@ export function InlineQuizSlide({
   onSelectOption,
   onNext,
   onOpenPhoto,
-  nudgeKey = 0,
 }: InlineQuizSlideProps) {
   const answered = selectedOption !== null;
   const isCorrect = selectedOption === question.correctIndex;
@@ -31,14 +29,6 @@ export function InlineQuizSlide({
   const [confettiKey, setConfettiKey] = useState(0);
   const [wrongShakeKey, setWrongShakeKey] = useState(0);
   const [showWrongFlash, setShowWrongFlash] = useState(false);
-  const [nudgeShake, setNudgeShake] = useState(false);
-
-  useEffect(() => {
-    if (nudgeKey <= 0 || answered) return;
-    setNudgeShake(true);
-    const t = window.setTimeout(() => setNudgeShake(false), 450);
-    return () => window.clearTimeout(t);
-  }, [nudgeKey, answered]);
 
   const handleSelect = (idx: number) => {
     if (answered) return;
@@ -83,11 +73,7 @@ export function InlineQuizSlide({
         transition={{ duration: 0.42 }}
         className="flex flex-1 flex-col justify-center"
       >
-        <div
-          className={`flex items-center justify-between transition-all duration-500 ${
-            !answered ? 'opacity-45 grayscale-[50%]' : 'opacity-100'
-          }`}
-        >
+        <div className="flex items-center justify-between">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#E68378]">
             <Sparkles className="h-3 w-3" />
             Desafio relâmpago
@@ -140,19 +126,13 @@ export function InlineQuizSlide({
           {question.question}
         </h2>
 
-        <motion.div
-          animate={nudgeShake ? { x: [0, -7, 7, -5, 5, 0] } : { x: 0 }}
-          transition={{ duration: 0.36 }}
-          className={`mt-3 grid grid-cols-2 gap-2 rounded-2xl transition-all ${
-            !answered ? 'ring-1 ring-[#E68378]/35 p-1 -m-1' : ''
-          }`}
-        >
+        <div className="mt-3 grid grid-cols-2 gap-2">
           {question.options.map((option, idx) => {
             const isPicked = selectedOption === idx;
             const isRightOption = idx === question.correctIndex;
 
             let btnStyle =
-              'border-white/14 bg-white/8 text-[#FAF6F0] hover:bg-white/14';
+              'border-white/12 bg-white/6 text-[#FAF6F0] hover:bg-white/10';
             if (answered) {
               if (isRightOption) {
                 btnStyle = 'border-[#6BCB8B]/60 bg-[#6BCB8B]/20 text-white';
@@ -179,18 +159,7 @@ export function InlineQuizSlide({
               </button>
             );
           })}
-        </motion.div>
-
-        {!answered && (
-          <div
-            className={`mt-3 flex items-center justify-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] transition-colors ${
-              nudgeShake ? 'text-[#E68378]' : 'text-white/55'
-            }`}
-          >
-            <Lock className="h-3 w-3 text-[#E68378]" />
-            <span>Responda para desbloquear o próximo slide</span>
-          </div>
-        )}
+        </div>
 
         {answered && (
           <motion.div

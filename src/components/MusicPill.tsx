@@ -6,14 +6,12 @@ import type { MusicTrack, ThemeMode } from '../types/content';
 
 interface MusicPillProps {
   theme: ThemeMode;
-  dimmed?: boolean;
   pendingTrack?: MusicTrack | null;
   onUnlockAudio?: () => void;
 }
 
 export function MusicPill({
   theme,
-  dimmed = false,
   pendingTrack = null,
   onUnlockAudio,
 }: MusicPillProps) {
@@ -30,11 +28,7 @@ export function MusicPill({
     if (!pendingTrack || !onUnlockAudio) return null;
 
     return (
-      <div
-        className={`pointer-events-none absolute inset-x-0 bottom-[max(14px,env(safe-area-inset-bottom))] z-30 flex justify-center px-4 transition-all duration-500 ${
-          dimmed ? 'opacity-25 grayscale' : 'opacity-100'
-        }`}
-      >
+      <div className="pointer-events-none absolute inset-x-0 bottom-[max(14px,env(safe-area-inset-bottom))] z-30 flex justify-center px-4">
         <button
           type="button"
           onClick={onUnlockAudio}
@@ -61,11 +55,7 @@ export function MusicPill({
   const active = audioState.playing && !audioState.muted;
 
   return (
-    <div
-      className={`pointer-events-none absolute inset-x-0 bottom-[max(14px,env(safe-area-inset-bottom))] z-30 flex justify-center px-4 transition-all duration-500 ${
-        dimmed ? 'opacity-25 grayscale' : 'opacity-100'
-      }`}
-    >
+    <div className="pointer-events-none absolute inset-x-0 bottom-[max(14px,env(safe-area-inset-bottom))] z-30 flex justify-center px-4">
       <button
         type="button"
         onClick={() => audioEngine.toggleMute()}

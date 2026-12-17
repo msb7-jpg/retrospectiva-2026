@@ -9,7 +9,6 @@ interface WrappedSlideProps {
   isActive: boolean;
   revealedSecret?: boolean;
   onRevealSecret?: () => void;
-  nudgeKey?: number;
 }
 
 function useCountUp(target: number, isActive: boolean, durationMs = 1100) {
@@ -42,32 +41,23 @@ export function WrappedSlide({
   isActive,
   revealedSecret,
   onRevealSecret,
-  nudgeKey = 0,
 }: WrappedSlideProps) {
-  const [localRevealed, setLocalRevealed] = useState(false);
-  const [nudgeShake, setNudgeShake] = useState(false);
-
-  const isPresence = card.kind === 'presence';
-  const isRevealed = revealedSecret ?? localRevealed;
-  const focusLocked = isPresence && !isRevealed;
+  const [isRevealed, setIsRevealed] = useState(Boolean(revealedSecret));
 
   useEffect(() => {
-    if (nudgeKey <= 0 || !focusLocked) return;
-    setNudgeShake(true);
-    const t = window.setTimeout(() => setNudgeShake(false), 450);
-    return () => window.clearTimeout(t);
-  }, [nudgeKey, focusLocked]);
+    if (revealedSecret) {
+      setIsRevealed(true);
+    }
+  }, [revealedSecret]);
 
   const handleToggleSecret = () => {
-    if (onRevealSecret) {
-      if (!isRevealed) {
-        onRevealSecret();
-      } else {
-        setLocalRevealed((prev) => !prev);
+    setIsRevealed((prev) => {
+      const next = !prev;
+      if (next) {
+        onRevealSecret?.();
       }
-      return;
-    }
-    setLocalRevealed((prev) => !prev);
+      return next;
+    });
   };
 
   const bigNumTarget =
@@ -78,42 +68,24 @@ export function WrappedSlide({
 
   return (
     <section className="story-slide paper-grain-dark flex flex-col justify-between bg-[#171412] px-6 pt-16 pb-20 text-[#FAF6F0]">
-      <div
-        className={`pointer-events-none absolute -top-24 right-0 h-60 w-60 rounded-full bg-[#D1655B]/15 blur-3xl transition-opacity duration-500 ${
-          focusLocked ? 'opacity-25' : 'opacity-100'
-        }`}
-      />
-      <div
-        className={`pointer-events-none absolute -bottom-24 -left-10 h-60 w-60 rounded-full bg-[#C79A5B]/12 blur-3xl transition-opacity duration-500 ${
-          focusLocked ? 'opacity-25' : 'opacity-100'
-        }`}
-      />
+      <div className="pointer-events-none absolute -top-24 right-0 h-60 w-60 rounded-full bg-[#D1655B]/15 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-24 -left-10 h-60 w-60 rounded-full bg-[#C79A5B]/12 blur-3xl" />
 
       <div className="relative z-10 flex flex-1 flex-col justify-center">
-        <div
-          className={`transition-all duration-500 ${
-            focusLocked ? 'opacity-35 grayscale-[70%] saturate-50' : 'opacity-100'
-          }`}
-        >
-          <div className="flex items-center justify-between">
-            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#E68378]">
-              {card.eyebrow}
-            </span>
-            <span className="font-mono text-[10px] text-white/45">{periodLabel}</span>
-          </div>
-
-          <h2 className="mt-2 font-serif text-[1.85rem] font-medium leading-tight">
-            {card.headline}
-          </h2>
+        <div className="flex items-center justify-between">
+          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#E68378]">
+            {card.eyebrow}
+          </span>
+          <span className="font-mono text-[10px] text-white/45">{periodLabel}</span>
         </div>
+
+        <h2 className="mt-2 font-serif text-[1.85rem] font-medium leading-tight">
+          {card.headline}
+        </h2>
 
         {card.kind === 'presence' && (
           <div className="mt-6 space-y-4">
-            <div
-              className={`rounded-3xl border border-white/10 bg-[#221E1B] p-6 transition-all duration-500 ${
-                focusLocked ? 'opacity-35 grayscale-[70%] saturate-50' : 'opacity-100'
-              }`}
-            >
+            <div className="rounded-3xl border border-white/10 bg-[#221E1B] p-6">
               <div className="font-serif text-6xl font-medium tracking-tight text-[#E68378]">
                 {animatedBig}
                 <span className="text-4xl">{card.bigSuffix}</span>
@@ -125,42 +97,27 @@ export function WrappedSlide({
               </div>
             </div>
 
-            <motion.button
+            <button
               type="button"
               onClick={handleToggleSecret}
-              animate={nudgeShake ? { x: [0, -8, 8, -6, 6, 0] } : { x: 0 }}
-              transition={{ duration: 0.36 }}
-              className={`relative z-20 w-full rounded-2xl border p-4 text-left transition-all active:scale-[0.99] ${
-                focusLocked
-                  ? 'border-[#E68378] bg-[#E68378]/18 ring-2 ring-[#E68378]/75 shadow-[0_0_28px_rgba(230,131,120,0.3)]'
-                  : 'border-[#E68378]/35 bg-[#E68378]/10'
-              }`}
+              className="w-full rounded-2xl border border-[#E68378]/35 bg-[#E68378]/10 p-4 text-left transition active:scale-[0.99]"
             >
-              <div className="flex items-center justify-between gap-2 text-xs font-semibold text-[#E68378]">
+              <div className="flex items-center justify-between text-xs font-semibold text-[#E68378]">
                 <span>{card.secretLabel}</span>
-                <div className="flex items-center gap-2 shrink-0">
-                  {focusLocked && (
-                    <span className="rounded-full bg-[#E68378] px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-[#171412]">
-                      Toque para continuar
-                    </span>
-                  )}
-                  <Eye className="h-4 w-4" />
-                </div>
+                <Eye className="h-4 w-4" />
               </div>
               {isRevealed ? (
                 <motion.p
                   initial={{ opacity: 0, y: 4 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="mt-2 text-xs leading-relaxed text-white/90"
+                  className="mt-2 text-xs leading-relaxed text-white/85"
                 >
                   {card.secretReveal}
                 </motion.p>
               ) : (
-                <p className="mt-1.5 text-[11px] text-white/75">
-                  Toque aqui para revelar e liberar o próximo slide
-                </p>
+                <p className="mt-1 text-[11px] text-white/50">Toque para revelar</p>
               )}
-            </motion.button>
+            </button>
           </div>
         )}
 

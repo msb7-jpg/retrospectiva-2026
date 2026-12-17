@@ -50,9 +50,10 @@ const MOOD_CHORDS: Record<SynthMood, number[][]> = {
   ],
 };
 
-const CROSSFADE_DURATION_MS = 2200;
+const CROSSFADE_DURATION_MS = 4500;
 const MASTER_MUSIC_GAIN = 0.85;
 const SYNTH_BASE_GAIN = 0.075;
+const DECK_COUNT = 3;
 
 class AudioEngine {
   private tracks = new Map<string, MusicTrack>();
@@ -65,9 +66,11 @@ class AudioEngine {
     isSynthFallback: true,
   };
 
-  private deckA: HTMLAudioElement | null = null;
-  private deckB: HTMLAudioElement | null = null;
-  private activeDeck: 'A' | 'B' = 'A';
+  private decks: HTMLAudioElement[] = [];
+  private deckGains: GainNode[] = [];
+  private deckLevels: number[] = Array(DECK_COUNT).fill(0);
+  private activeDeckIdx = 0;
+
   private fadeRafId: number | null = null;
   private loopTimerId: number | null = null;
   private pendingCancelWait: (() => void) | null = null;
@@ -76,8 +79,6 @@ class AudioEngine {
 
   private audioCtx: AudioContext | null = null;
   private musicMasterGain: GainNode | null = null;
-  private deckGainA: GainNode | null = null;
-  private deckGainB: GainNode | null = null;
   private webAudioRouted = false;
 
   private synthMasterGain: GainNode | null = null;
@@ -156,32 +157,29 @@ class AudioEngine {
 
   private ensureDecks() {
     if (typeof window === 'undefined') return;
-    if (!this.deckA || !this.deckB) {
-      this.deckA = new Audio();
-      this.deckB = new Audio();
-      for (const deck of [this.deckA, this.deckB]) {
+    if (this.decks.length === 0) {
+      for (let i = 0; i < DECK_COUNT; i++) {
+        const deck = new Audio();
         deck.preload = 'auto';
         deck.volume = 0;
         deck.setAttribute('playsinline', '');
+        this.decks.push(deck);
       }
     }
 
     if (!this.webAudioRouted && this.audioCtx && this.musicMasterGain) {
       try {
-        const srcA = this.audioCtx.createMediaElementSource(this.deckA);
-        const srcB = this.audioCtx.createMediaElementSource(this.deckB);
-        this.deckGainA = this.audioCtx.createGain();
-        this.deckGainB = this.audioCtx.createGain();
-        this.deckGainA.gain.value = 0;
-        this.deckGainB.gain.value = 0;
-
-        srcA.connect(this.deckGainA);
-        srcB.connect(this.deckGainB);
-        this.deckGainA.connect(this.musicMasterGain);
-        this.deckGainB.connect(this.musicMasterGain);
-
-        this.deckA.volume = 1;
-        this.deckB.volume = 1;
+        const gains: GainNode[] = [];
+        for (const deck of this.decks) {
+          const src = this.audioCtx.createMediaElementSource(deck);
+          const gain = this.audioCtx.createGain();
+          gain.gain.value = 0;
+          src.connect(gain);
+          gain.connect(this.musicMasterGain);
+          deck.volume = 1;
+          gains.push(gain);
+        }
+        this.deckGains = gains;
         this.webAudioRouted = true;
       } catch {
         // Fallback to native deck.volume if MediaElementSource cannot attach
@@ -190,27 +188,21 @@ class AudioEngine {
     }
   }
 
-  private getDeckLevel(deckId: 'A' | 'B'): number {
-    if (this.webAudioRouted) {
-      const gain = deckId === 'A' ? this.deckGainA : this.deckGainB;
-      return gain ? gain.gain.value : 0;
-    }
-    const deck = deckId === 'A' ? this.deckA : this.deckB;
-    return deck ? deck.volume : 0;
-  }
-
-  private setDeckLevel(deckId: 'A' | 'B', level: number) {
+  private setDeckLevel(idx: number, level: number) {
     const clamped = Math.max(0, Math.min(1, level));
+    this.deckLevels[idx] = clamped;
+
+    const deck = this.decks[idx];
+    if (!deck) return;
+
     if (this.webAudioRouted) {
-      const gain = deckId === 'A' ? this.deckGainA : this.deckGainB;
+      const gain = this.deckGains[idx];
       if (gain && this.audioCtx) {
         gain.gain.setValueAtTime(clamped, this.audioCtx.currentTime);
       }
-      const deck = deckId === 'A' ? this.deckA : this.deckB;
-      if (deck) deck.volume = 1;
+      deck.volume = 1;
     } else {
-      const deck = deckId === 'A' ? this.deckA : this.deckB;
-      if (deck) deck.volume = clamped * MASTER_MUSIC_GAIN;
+      deck.volume = clamped * MASTER_MUSIC_GAIN;
     }
   }
 
@@ -218,8 +210,8 @@ class AudioEngine {
     this.ensureAudioContext();
     this.ensureDecks();
 
-    for (const deck of [this.deckA, this.deckB]) {
-      if (deck && !deck.src) {
+    for (const deck of this.decks) {
+      if (!deck.src) {
         deck.muted = true;
         deck.muted = this.state.muted;
       }
@@ -316,8 +308,9 @@ class AudioEngine {
     this.state.muted = muted;
     this.state.playing = this.state.unlocked && !muted;
 
-    if (this.deckA) this.deckA.muted = muted;
-    if (this.deckB) this.deckB.muted = muted;
+    for (const deck of this.decks) {
+      deck.muted = muted;
+    }
 
     if (this.audioCtx && this.synthMasterGain) {
       const now = this.audioCtx.currentTime;
@@ -330,8 +323,9 @@ class AudioEngine {
   }
 
   private pauseForBackground() {
-    this.deckA?.pause();
-    this.deckB?.pause();
+    for (const deck of this.decks) {
+      deck.pause();
+    }
     if (this.audioCtx && this.synthMasterGain) {
       this.synthMasterGain.gain.setTargetAtTime(0, this.audioCtx.currentTime, 0.08);
     }
@@ -342,7 +336,7 @@ class AudioEngine {
     if (!track) return;
     const audioUrl = getAudioUrl(track.file);
     if (audioUrl) {
-      const active = this.activeDeck === 'A' ? this.deckA : this.deckB;
+      const active = this.decks[this.activeDeckIdx];
       void active?.play().catch(() => {});
     } else if (this.audioCtx && this.synthMasterGain) {
       void this.audioCtx.resume();
@@ -363,41 +357,41 @@ class AudioEngine {
       window.clearInterval(this.loopTimerId);
       this.loopTimerId = null;
     }
-    for (const [id, deck] of [
-      ['A', this.deckA],
-      ['B', this.deckB],
-    ] as const) {
-      if (deck) {
-        deck.pause();
-        this.setDeckLevel(id, 0);
-      }
+    for (let i = 0; i < this.decks.length; i++) {
+      this.decks[i].pause();
+      this.setDeckLevel(i, 0);
     }
   }
 
   private crossfadeToAudio(url: string, track: MusicTrack) {
     this.ensureAudioContext();
     this.ensureDecks();
-    if (!this.deckA || !this.deckB) return;
+    if (this.decks.length < DECK_COUNT) return;
 
     if (this.pendingCancelWait) {
       this.pendingCancelWait();
       this.pendingCancelWait = null;
     }
 
-    const outgoingId = this.activeDeck;
-    const incomingId: 'A' | 'B' = outgoingId === 'A' ? 'B' : 'A';
-    const outgoing = outgoingId === 'A' ? this.deckA : this.deckB;
-    const incoming = incomingId === 'A' ? this.deckA : this.deckB;
-    this.activeDeck = incomingId;
+    // Pick the inactive deck with the lowest current volume so an active fade stays intact
+    const candidates = [0, 1, 2].filter((i) => i !== this.activeDeckIdx);
+    let incomingIdx = candidates[0];
+    if (this.deckLevels[candidates[1]] < this.deckLevels[incomingIdx]) {
+      incomingIdx = candidates[1];
+    }
+
+    const incoming = this.decks[incomingIdx];
+    this.activeDeckIdx = incomingIdx;
 
     const startTime = Math.max(0, track.startTime ?? 0);
     const endTime = track.endTime ?? null;
     const useNativeLoop = startTime === 0 && endTime === null;
 
+    incoming.pause();
     incoming.src = url;
     incoming.loop = useNativeLoop;
     incoming.muted = this.state.muted;
-    this.setDeckLevel(incomingId, 0);
+    this.setDeckLevel(incomingIdx, 0);
 
     let started = false;
     let cancelled = false;
@@ -440,8 +434,8 @@ class AudioEngine {
 
       if (!useNativeLoop) {
         this.loopTimerId = window.setInterval(() => {
-          const currentId = this.activeDeck;
-          const current = currentId === 'A' ? this.deckA : this.deckB;
+          const currentIdx = this.activeDeckIdx;
+          const current = this.decks[currentIdx];
           if (!current || current.paused) return;
 
           const targetEnd =
@@ -455,10 +449,9 @@ class AudioEngine {
             const remaining = targetEnd - current.currentTime;
             if (remaining <= 0) {
               current.currentTime = startTime;
-              this.setDeckLevel(currentId, 1);
+              this.setDeckLevel(currentIdx, 1);
             } else if (remaining < 0.65 && this.fadeRafId === null) {
-              // Smooth dip right before looping back to startTime
-              this.setDeckLevel(currentId, Math.max(0.25, remaining / 0.65));
+              this.setDeckLevel(currentIdx, Math.max(0.25, remaining / 0.65));
             }
           }
         }, 150);
@@ -469,22 +462,32 @@ class AudioEngine {
       }
 
       const startPerf = performance.now();
-      const startOutgoingLevel = this.getDeckLevel(outgoingId);
+      const startLevels = [...this.deckLevels];
 
       const step = (now: number) => {
         const t = Math.min(1, (now - startPerf) / CROSSFADE_DURATION_MS);
-        // Equal-power crossfade curve (Spotify-style)
-        const incomingGain = Math.sin(t * Math.PI * 0.5);
-        const outgoingGain = Math.cos(t * Math.PI * 0.5);
+        // S-curved equal-power crossfade over 4.5s for long, smooth track overlap
+        const s = t * t * (3 - 2 * t);
+        const incomingGain = Math.sin(s * Math.PI * 0.5);
+        const outgoingFactor = Math.cos(s * Math.PI * 0.5);
 
-        this.setDeckLevel(incomingId, incomingGain);
-        this.setDeckLevel(outgoingId, startOutgoingLevel * outgoingGain);
+        for (let i = 0; i < this.decks.length; i++) {
+          if (i === incomingIdx) {
+            this.setDeckLevel(i, startLevels[i] + (1 - startLevels[i]) * incomingGain);
+          } else {
+            this.setDeckLevel(i, startLevels[i] * outgoingFactor);
+          }
+        }
 
         if (t < 1) {
           this.fadeRafId = requestAnimationFrame(step);
         } else {
-          outgoing.pause();
-          this.setDeckLevel(outgoingId, 0);
+          for (let i = 0; i < this.decks.length; i++) {
+            if (i !== incomingIdx) {
+              this.decks[i].pause();
+              this.setDeckLevel(i, 0);
+            }
+          }
           this.fadeRafId = null;
         }
       };

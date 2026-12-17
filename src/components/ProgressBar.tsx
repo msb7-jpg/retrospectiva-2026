@@ -6,7 +6,6 @@ interface ProgressBarProps {
   actProgress: number; // 0..1 within current act
   actLabel: string;
   theme: ThemeMode;
-  dimmed?: boolean;
   onJumpToAct?: (actIndex: number) => void;
 }
 
@@ -16,17 +15,12 @@ export function ProgressBar({
   actProgress,
   actLabel,
   theme,
-  dimmed = false,
   onJumpToAct,
 }: ProgressBarProps) {
   const isDark = theme === 'dark';
 
   return (
-    <div
-      className={`pointer-events-none absolute inset-x-0 top-0 z-30 px-4 pt-[max(12px,env(safe-area-inset-top))] transition-all duration-500 ${
-        dimmed ? 'opacity-25 grayscale' : 'opacity-100'
-      }`}
-    >
+    <div className="pointer-events-none absolute inset-x-0 top-0 z-30 px-4 pt-[max(12px,env(safe-area-inset-top))]">
       <div className="pointer-events-auto flex items-center gap-1.5">
         {Array.from({ length: totalActs }).map((_, idx) => {
           const fill =
