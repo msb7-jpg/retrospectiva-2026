@@ -67,8 +67,8 @@ export function FutureSlide({ future }: FutureSlideProps) {
                 <div
                   className="absolute inset-0 transition-all duration-700"
                   style={{
-                    filter: isPeeking ? 'blur(11px)' : 'blur(24px)',
-                    transform: isPeeking ? 'scale(1.06)' : 'scale(1.15)',
+                    filter: isPeeking ? 'blur(4px)' : 'blur(11px)',
+                    transform: isPeeking ? 'scale(1.03)' : 'scale(1.08)',
                   }}
                 >
                   {chapter.photo ? (
@@ -94,7 +94,7 @@ export function FutureSlide({ future }: FutureSlideProps) {
                 </div>
 
                 {/* Frosted scrim + text */}
-                <div className="relative z-10 flex h-full flex-col justify-between bg-black/38 p-3.5 backdrop-blur-[2px]">
+                <div className="relative z-10 flex h-full flex-col justify-between bg-gradient-to-t from-black/60 via-black/18 to-black/22 p-3.5">
                   <div className="flex items-center justify-between">
                     <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-0.5 font-mono text-[10px] text-white/90">
                       <Lock className="h-2.5 w-2.5" />
