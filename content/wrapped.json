@@ -1,0 +1,94 @@
+{
+  "musicId": "wrapped",
+  "periodLabel": "27/05 a 05/12 de 2026",
+  "cards": [
+    {
+      "id": "presence",
+      "kind": "presence",
+      "eyebrow": "Wrapped · Presença",
+      "headline": "Quase todo santo dia",
+      "bigNumber": 99,
+      "bigSuffix": "%",
+      "subStat": "191 de 193 dias conversando no WhatsApp",
+      "streak": "136 dias seguidos sem falhar um único dia",
+      "secretLabel": "Quer saber por que faltaram 2 dias?",
+      "secretReveal": "10/10 e 21/11 foram fins de semana juntos pessoalmente. Quando não tinha mensagem, era porque não precisava de tela."
+    },
+    {
+      "id": "volume",
+      "kind": "volume",
+      "eyebrow": "Wrapped · Dois Livros",
+      "headline": "A gente escreveu dois romances",
+      "bigNumber": 39916,
+      "bigSuffix": "",
+      "subStat": "mensagens trocadas · 163.859 palavras",
+      "split": {
+        "yasLabel": "Yas ❤️",
+        "yasCount": 21727,
+        "yasPercent": 54.4,
+        "guelLabel": "Guel",
+        "guelCount": 18189,
+        "guelPercent": 45.6
+      },
+      "mediaStats": [
+        { "label": "fotos", "value": "2.728" },
+        { "label": "figurinhas", "value": "1.266" },
+        { "label": "áudios", "value": "1.123" },
+        { "label": "vídeos", "value": "276" }
+      ]
+    },
+    {
+      "id": "speed",
+      "kind": "speed",
+      "eyebrow": "Wrapped · Sintonia",
+      "headline": "Conversa ao vivo o dia inteiro",
+      "bigNumber": 19,
+      "bigSuffix": "s",
+      "subStat": "tempo mediano de resposta entre a gente",
+      "bars": [
+        { "label": "Em menos de 1 minuto", "percent": 60.9, "detail": "7.605 vezes" },
+        { "label": "Em menos de 5 minutos", "percent": 76.5, "detail": "9.551 vezes" }
+      ],
+      "quote": "A gente não manda recado um pro outro more, a gente se acompanha em tempo real."
+    },
+    {
+      "id": "trademarks",
+      "kind": "trademarks",
+      "eyebrow": "Wrapped · Marcas Registradas",
+      "headline": "Dicionário dos monkyes 🐵",
+      "signatureWord": {
+        "word": "\"oiu\"",
+        "count": "381×",
+        "note": "100% suas — marca registrada do Guel"
+      },
+      "affection": [
+        { "label": "linda / lindo", "count": "241×" },
+        { "label": "te amo", "count": "232×" },
+        { "label": "vida", "count": "184×" },
+        { "label": "bom dia", "count": "152×" },
+        { "label": "saudade", "count": "104×" }
+      ],
+      "topEmojis": [
+        { "emoji": "😭", "count": "678" },
+        { "emoji": "❤️", "count": "402" },
+        { "emoji": "🙏", "count": "224" },
+        { "emoji": "😍", "count": "155" },
+        { "emoji": "🥰", "count": "138" }
+      ]
+    },
+    {
+      "id": "dna",
+      "kind": "dna",
+      "eyebrow": "Wrapped · Nosso DNA",
+      "headline": "Casal, mas também dupla pra vida",
+      "topics": [
+        { "label": "Sono & descanso", "count": 482, "max": 482 },
+        { "label": "Comida, café & morango", "count": 330, "max": 482 },
+        { "label": "Saudade & encontros", "count": 288, "max": 482 },
+        { "label": "Música, filmes & séries", "count": 132, "max": 482 },
+        { "label": "Praia & Tamandaré", "count": 80, "max": 482 }
+      ],
+      "partnerNote": "Do currículo revisado às 23h aos estudos de medicina e hieróglifos de computação: a gente cresce junto na vida real."
+    }
+  ]
+}

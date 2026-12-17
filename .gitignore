@@ -1,0 +1,32 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+
+# Dependencies & Build
+node_modules/
+dist/
+public/media/
+src/generated/
+.tunnel/
+.fallow/
+
+# Private & Raw Repository Assets (never commit/deploy)
++55 81 8592-7422.zip
+analise-whatsapp.md
+todo/
+content/audio-raw/
+.md
+10-oct/.md
+18-01-2022-primeira-fotos-juntos.png
+21-04-2023-anunciando-na-familia.png
+1-jan/
+2-fev/
+3-mar/
+04-abr/
+6-jun/
+7-jul/
+08-ago/
+9-set/
+10-oct/
+11-nov/
+12-dez/

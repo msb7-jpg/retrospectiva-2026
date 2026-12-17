@@ -1,0 +1,167 @@
+[
+  {
+    "id": "origem",
+    "title": "Ela Une Todas as Coisas",
+    "artist": "Jorge Vercillo",
+    "file": "01-ela-une-todas-as-coisas.mp3",
+    "startTime": 0,
+    "endTime": null,
+    "clipStart": 82,
+    "clipDuration": 34,
+    "synthMood": "nostalgic"
+  },
+  {
+    "id": "wrapped",
+    "title": "Amante Amado",
+    "artist": "Jorge Ben Jor",
+    "file": "02-amante-amado.mp3",
+    "startTime": 0,
+    "endTime": null,
+    "clipStart": 140,
+    "clipDuration": 38,
+    "synthMood": "upbeat"
+  },
+  {
+    "id": "verao",
+    "title": "Cheiro de Mar",
+    "artist": "José Jr",
+    "file": "03-cheiro-de-mar.mp3",
+    "startTime": 0,
+    "endTime": null,
+    "clipStart": 127,
+    "clipDuration": 42,
+    "synthMood": "warm"
+  },
+  {
+    "id": "abril",
+    "title": "Eu Te Devoro",
+    "artist": "Djavan",
+    "file": "04-eu-te-devoro.mp3",
+    "startTime": 0,
+    "endTime": null,
+    "clipStart": 64,
+    "clipDuration": 46,
+    "synthMood": "romantic"
+  },
+  {
+    "id": "junho",
+    "title": "Ainda Bem",
+    "artist": "Marisa Monte",
+    "file": "05-ainda-bem.mp3",
+    "startTime": 0,
+    "endTime": null,
+    "clipStart": 38,
+    "clipDuration": 32,
+    "synthMood": "romantic"
+  },
+  {
+    "id": "praia",
+    "title": "Oceano",
+    "artist": "Djavan",
+    "file": "06-oceano.mp3",
+    "startTime": 0,
+    "endTime": null,
+    "clipStart": 105,
+    "clipDuration": 34,
+    "synthMood": "warm"
+  },
+  {
+    "id": "sofa",
+    "title": "Another Day in Paradise",
+    "artist": "Phil Collins",
+    "file": "07-another-day-in-paradise.mp3",
+    "startTime": 0,
+    "endTime": null,
+    "clipStart": 148,
+    "clipDuration": 34,
+    "synthMood": "nostalgic"
+  },
+  {
+    "id": "aniversario",
+    "title": "Você",
+    "artist": "Tim Maia",
+    "file": "08-voce.mp3",
+    "startTime": 0,
+    "endTime": null,
+    "clipStart": 54,
+    "clipDuration": 42,
+    "synthMood": "upbeat"
+  },
+  {
+    "id": "outono",
+    "title": "É Você",
+    "artist": "Tribalistas",
+    "file": "09-e-voce.mp3",
+    "startTime": 0,
+    "endTime": null,
+    "clipStart": 1,
+    "clipDuration": 45,
+    "synthMood": "nostalgic"
+  },
+  {
+    "id": "morango",
+    "title": "Burguesinha",
+    "artist": "Seu Jorge",
+    "file": "10-burguesinha.mp3",
+    "startTime": 0,
+    "endTime": null,
+    "clipStart": 55,
+    "clipDuration": 38,
+    "synthMood": "upbeat"
+  },
+  {
+    "id": "novembro",
+    "title": "Eternamente",
+    "artist": "Gal Costa",
+    "file": "11-eternamente.mp3",
+    "startTime": 0,
+    "endTime": null,
+    "clipStart": 134,
+    "clipDuration": 34,
+    "synthMood": "romantic"
+  },
+  {
+    "id": "doomsday",
+    "title": "The End of the World",
+    "artist": "SIENNA SPIRO",
+    "file": "15-the-end-of-the-world.mp3",
+    "startTime": 0,
+    "endTime": null,
+    "clipStart": 90,
+    "clipDuration": 35,
+    "synthMood": "dreamy"
+  },
+  {
+    "id": "quiz",
+    "title": "Me Namora",
+    "artist": "Edu Ribeiro",
+    "file": "12-me-namora.mp3",
+    "startTime": 0,
+    "endTime": null,
+    "clipStart": 81,
+    "clipDuration": 32,
+    "synthMood": "playful"
+  },
+  {
+    "id": "futuro",
+    "title": "Um Amor Puro (Ao Vivo)",
+    "artist": "Djavan",
+    "file": "13-um-amor-puro.mp3",
+    "startTime": 0,
+    "endTime": null,
+    "clipStart": 85,
+    "clipDuration": 42,
+    "synthMood": "dreamy"
+  },
+  {
+    "id": "carta",
+    "title": "Aliança",
+    "artist": "Tribalistas",
+    "file": "14-alianca.mp3",
+    "startTime": 0,
+    "endTime": null,
+    "clipStart": 69,
+    "clipDuration": 34,
+    "synthMood": "romantic"
+  }
+]

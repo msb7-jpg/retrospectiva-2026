@@ -1,0 +1,38 @@
+{
+  "coupleNames": "Guel & Yas",
+  "year": 2026,
+  "anniversaryDate": "2023-04-18",
+  "opening": {
+    "eyebrow": "18 · 04 · 2023 — 2026",
+    "title": "Nossa Retrospectiva 2026",
+    "subtitle": "A música une todas as coisas.",
+    "description": "Oiuu mocinhaa, aq não cabe o ano inteiro, mas tem fotos, risadas, conversas ao vivo e capítulos que a gente ainda vai escrever. Resolvi usar meus gifts de programador pra essa little story. Te amo ❤️",
+    "ctaLabel": "Começar nossa história",
+    "soundHint": "Coloque o fone ou aumente o som"
+  },
+  "passcode": {
+    "enabled": false,
+    "code": "1804",
+    "question": "Qual foi o dia em que tudo começou?",
+    "hint": "DDMM"
+  },
+  "origin": {
+    "eyebrow": "Ato I · O começo de tudo",
+    "dateBadge": "18 de abril de 2023",
+    "headline": "Relembrando quando noix virou oficial",
+    "story": "De lá pra cá foram anos construindo rotina, parceria um do outro. E no dia 21 de abril, eu contei pra minha família a melhor notícia até agr (nosso casamento e filhos serão melhor!!!)",
+    "familyPhoto": "2023-04-21-anunciando-familia.png",
+    "familyCaption": "21/04/2023 — Anunciando na família",
+    "musicId": "origem"
+  },
+  "closing": {
+    "eyebrow": "Para nós dois",
+    "title": "Obrigado por ser minha dupla em 2026.",
+    "paragraphs": [
+      "Olhando pra tudo que a gente viveu — das conversas em menos de 19 segundos aos fins de semana sem nem encostar no celular — dá pra ver que a gente não é só casal: é parceiro pra vida.",
+      "Que 2027 e todos os próximos dias 18 continuem tendo sua risada, música boa no caminho e a certeza de que o melhor capítulo ainda está sendo escrito."
+    ],
+    "signature": "Com todo amor, Guel",
+    "musicId": "carta"
+  }
+}

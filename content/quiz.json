@@ -1,0 +1,89 @@
+[
+  {
+    "id": "q-primeira-camisa",
+    "placement": "inline-origin",
+    "question": "Na nossa primeira foto juntos (da minha galeria) e com participação de Tommy, de que cor era a brusinha da Yas?",
+    "photo": "2022-01-18-primeira-foto.png",
+    "grayscaleBeforeAnswer": true,
+    "options": ["Amarela", "Azul", "Branca", "Rosa"],
+    "correctIndex": 0,
+    "correctReaction": "Memória afiada! Amarela — e o pinguim quase roubou a cena.",
+    "wrongReaction": "Quase! Olha a cor voltando na foto: era amarela (18/01/2022)!"
+  },
+  {
+    "id": "q-tempo-resposta",
+    "placement": "quiz",
+    "question": "Em 2026, qual foi o nosso tempo mediano de resposta no WhatsApp?",
+    "options": ["19 segundos", "3 minutos", "12 minutos", "28 minutos"],
+    "correctIndex": 0,
+    "correctReaction": "Exato! 19 segundos — a gente praticamente conversa ao vivo o dia inteiro.",
+    "wrongReaction": "Mais rápido do que você imagina: metade das respostas saiu em menos de 19 segundos!"
+  },
+  {
+    "id": "q-marca-registrada",
+    "placement": "quiz",
+    "question": "Qual saudação apareceu 381 vezes no chat em 2026 (e 100% delas foram do Guel)?",
+    "options": ["\"eai moça\"", "\"oiu\"", "\"bom diaa\"", "\"tá por aí?\""],
+    "correctIndex": 1,
+    "correctReaction": "Haha, \"oiu\"! Marca registrada oficial.",
+    "wrongReaction": "Foi o clássico \"oiu\" — 381 vezes e 100% do Guel!"
+  },
+  {
+    "id": "q-dois-dias",
+    "placement": "quiz",
+    "question": "De 193 dias analisados, só ficamos 2 dias inteiros sem nenhuma mensagem (10/10 e 21/11). Por quê?",
+    "options": [
+      "Ficamos sem internet",
+      "Estávamos viajando separados",
+      "Estávamos juntos pessoalmente",
+      "Dormimos o dia inteiro"
+    ],
+    "correctIndex": 2,
+    "correctReaction": "Isso! Quando não teve mensagem, era porque a gente não precisava de tela.",
+    "wrongReaction": "Na verdade foi o motivo mais fofo: estávamos juntos pessoalmente!"
+  },
+  {
+    "id": "q-morango",
+    "placement": "quiz",
+    "question": "O que o Guel comprou pra você na praia de Tamandaré no fim de semana de outubro?",
+    "photo": "2026-10-11-morango-do-amor.png",
+    "focalPoint": "center",
+    "grayscaleBeforeAnswer": true,
+    "options": ["Açaí com granola", "Morango do amor", "Churros de doce de leite", "Sorvete de pistache"],
+    "correctIndex": 1,
+    "correctReaction": "Morango do amor em Tamandaré! Doce e inesquecível.",
+    "wrongReaction": "Olha a foto ganhando cor: foi um morango do amor!"
+  },
+  {
+    "id": "q-emoji",
+    "placement": "quiz",
+    "question": "Qual foi o emoji campeão absoluto das nossas conversas em 2026 (678 vezes)?",
+    "options": ["❤️", "😍", "😭", "🥰"],
+    "correctIndex": 2,
+    "correctReaction": "Sim!! 😭 ganhou disparado de ❤️ (402×) — a gente ri e sofre dramaticamente junto.",
+    "wrongReaction": "Surpreendentemente foi 😭 (678×), na frente até de ❤️ (402×)!"
+  },
+  {
+    "id": "q-mes-fotos",
+    "placement": "quiz",
+    "question": "Qual mês de 2026 foi o mais fotográfico no chat, com 615 fotos enviadas?",
+    "options": ["Julho", "Agosto", "Outubro", "Junho"],
+    "correctIndex": 1,
+    "correctReaction": "Acertou! Agosto bateu 615 fotos (e 234 áudios!).",
+    "wrongReaction": "Foi Agosto, logo depois do seu aniversário — 615 fotos!"
+  },
+  {
+    "id": "q-total-mensagens",
+    "placement": "quiz",
+    "question": "Entre maio e dezembro de 2026, quantas mensagens a gente trocou no WhatsApp?",
+    "options": [
+      "Cerca de 12 mil",
+      "Cerca de 24 mil",
+      "Quase 40 mil (39.916)",
+      "Mais de 70 mil"
+    ],
+    "correctIndex": 2,
+    "correctReaction": "39.916 mensagens (163.859 palavras) — literalmente dois livros inteiros!",
+    "wrongReaction": "Foram 39.916 mensagens — dá uns dois romances inteiros!"
+  }
+]

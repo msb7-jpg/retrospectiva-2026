@@ -1,0 +1,32 @@
+{
+  "eyebrow": "Ato V · Próximos Capítulos",
+  "title": "O que ainda está embaçado — mas já mora nos planos",
+  "subtitle": "Toque ou segure nos cards para espiar o que vem depois.",
+  "musicId": "futuro",
+  "chapters": [
+    {
+      "id": "viagem-paris",
+      "title": "Viagem a Paris",
+      "yearLabel": "Próximo carimbo",
+      "whisperedNote": "Um café olhando a Torre Eiffel — e a certeza de rodar o mundo com você.",
+      "photo": "futuro-paris.png",
+      "palette": ["#8FB4D8", "#C79A5B", "#E6D8C5"]
+    },
+    {
+      "id": "nosso-cachorro",
+      "title": "Nosso Cachorro",
+      "yearLabel": "Raça em debate...",
+      "whisperedNote": "A gente ainda não decidiu a raça... mas olha essa silhueta suspeita de salsicha 👀🐶",
+      "photo": "futuro-cachorro.png",
+      "palette": ["#D8C8B8", "#C79A5B", "#8CA7B5"]
+    },
+    {
+      "id": "nossa-familia",
+      "title": "Nossa Família",
+      "yearLabel": "Capítulo mais lindo",
+      "whisperedNote": "A casa cheia de risada, bagunça boa e muito amor — do jeitinho que a gente sonha.",
+      "photo": "futuro-familia.jpeg",
+      "palette": ["#E9C9C0", "#D1655B", "#F3DEC4"]
+    }
+  ]
+}
