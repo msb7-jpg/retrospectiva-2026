@@ -1,6 +1,6 @@
 # Guel & Yas — Retrospectiva 2026
 
-Site mobile-first em formato de **retrospectiva interativa** (5 Atos: Abertura & Origem, Wrapped 2026, Linha do Tempo com tela cheia, Quiz do Casal com efeitos sonoros e Próximos Capítulos), com **trilha sonora contínua em crossfade** e **otimização automática de imagens**.
+Site mobile-first em formato de **retrospectiva interativa** (6 Atos: Abertura & Origem, Wrapped 2026, Linha do Tempo com tela cheia, Nosso Cinema com carrossel de cartazes, Quiz do Casal com efeitos sonoros e Próximos Capítulos), com **trilha sonora contínua em crossfade** e **otimização automática de imagens**.
 
 ---
 
@@ -73,6 +73,7 @@ Abra `content/quiz.json` e edite, adicione ou apague um item da lista:
 - `"correctIndex"` começa em `0` (`0` = primeira opção, `1` = segunda, etc.).
 
 ### 4. Extras opcionais
+- **Filmes assistidos juntos (`content/cinema.json`):** adicione, remova ou ajuste sessões e pôsteres (salvos em `content/photos/`) na ordem desejada.
 - **Fotos dos Próximos Capítulos (`content/future.json`):** quando tiver uma foto especial, coloque em `content/photos/` e troque `"photo": null` pelo nome do arquivo — ela aparecerá com efeito de desfoque poético.
 - **Telinha de senha com a data (`content/config.json`):** mude `"passcode": { "enabled": true, "code": "1804", ... }` se quiser que só quem sabe a data consiga abrir.
 

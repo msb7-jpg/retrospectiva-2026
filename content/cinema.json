@@ -1,0 +1,138 @@
+{
+  "eyebrow": "Nosso Cinema · 2026",
+  "title": "13 filmes lado a lado",
+  "subtitle": "Arraste para o lado para rever cada sessão do nosso ano",
+  "musicId": "odisseia",
+  "movies": [
+    {
+      "id": "a-empregada",
+      "title": "A Empregada",
+      "dateLabel": "03/01/2026",
+      "monthShort": "JAN",
+      "timeLabel": "19:40",
+      "venue": "Cinemark RioMar · Sala 11",
+      "format": "Legendado · 2D",
+      "poster": "cinema-01-a-empregada.jpg"
+    },
+    {
+      "id": "socorro",
+      "title": "Socorro!",
+      "dateLabel": "30/01/2026",
+      "monthShort": "JAN",
+      "timeLabel": "18:40",
+      "venue": "Cinemark RioMar · Sala 10",
+      "format": "Legendado · 2D",
+      "poster": "cinema-02-socorro.jpg"
+    },
+    {
+      "id": "marty-supreme",
+      "title": "Marty Supreme",
+      "dateLabel": "27/02/2026",
+      "monthShort": "FEV",
+      "timeLabel": "21:50",
+      "venue": "Cinemark RioMar · Sala 9",
+      "format": "Legendado · 2D",
+      "poster": "cinema-03-marty-supreme.jpg"
+    },
+    {
+      "id": "devoradores-de-estrelas",
+      "title": "Devoradores de Estrelas",
+      "dateLabel": "14/03/2026",
+      "monthShort": "MAR",
+      "timeLabel": "20:00",
+      "venue": "Cinemark RioMar · Sala 12",
+      "format": "Legendado · XD D-BOX",
+      "poster": "cinema-04-devoradores-de-estrelas.jpg"
+    },
+    {
+      "id": "michael",
+      "title": "Michael",
+      "dateLabel": "24/04/2026",
+      "monthShort": "ABR",
+      "timeLabel": "19:45",
+      "venue": "Cinemark RioMar · Sala 6",
+      "format": "Legendado · 2D",
+      "poster": "cinema-05-michael.jpg"
+    },
+    {
+      "id": "o-diabo-veste-prada-2",
+      "title": "O Diabo Veste Prada 2",
+      "dateLabel": "09/05/2026",
+      "monthShort": "MAI",
+      "timeLabel": "19:20",
+      "venue": "Cinemark RioMar · Sala 12",
+      "format": "Legendado · XD D-BOX",
+      "poster": "cinema-06-o-diabo-veste-prada-2.jpg"
+    },
+    {
+      "id": "backrooms",
+      "title": "Backrooms: Um Não-Lugar",
+      "dateLabel": "30/05/2026",
+      "monthShort": "MAI",
+      "timeLabel": "18:50",
+      "venue": "Cinemark RioMar · Sala 12",
+      "format": "Legendado · XD D-BOX",
+      "poster": "cinema-07-backrooms.jpg"
+    },
+    {
+      "id": "dia-d",
+      "title": "Dia D",
+      "dateLabel": "11/06/2026",
+      "monthShort": "JUN",
+      "timeLabel": "21:50",
+      "venue": "UCI Kinoplex Delux · Sala 1",
+      "format": "Legendado · IMAX",
+      "poster": "cinema-08-dia-d.jpg"
+    },
+    {
+      "id": "a-odisseia",
+      "title": "A Odisseia",
+      "dateLabel": "26/07/2026",
+      "monthShort": "JUL",
+      "timeLabel": "20:40",
+      "venue": "Cinemark RioMar · Sala 12",
+      "format": "Legendado · XD D-BOX",
+      "poster": "cinema-09-a-odisseia.jpg"
+    },
+    {
+      "id": "homem-aranha-um-novo-dia",
+      "title": "Homem-Aranha: Um Novo Dia",
+      "dateLabel": "01/08/2026",
+      "monthShort": "AGO",
+      "timeLabel": "21:30",
+      "venue": "UCI Casa Forte · Sala 1",
+      "format": "Legendado · 2D",
+      "poster": "cinema-10-homem-aranha.jpg"
+    },
+    {
+      "id": "verity",
+      "title": "Verity",
+      "dateLabel": "02/10/2026",
+      "monthShort": "OUT",
+      "timeLabel": "19:30",
+      "venue": "Cinemark RioMar · Sala 8",
+      "format": "Legendado · 2D",
+      "poster": "cinema-11-verity.jpg"
+    },
+    {
+      "id": "cara-de-barro",
+      "title": "Cara-De-Barro",
+      "dateLabel": "24/10/2026",
+      "monthShort": "OUT",
+      "timeLabel": "20:10",
+      "venue": "Cinemark RioMar · Sala 6",
+      "format": "Legendado · 2D",
+      "poster": "cinema-12-cara-de-barro.jpg"
+    },
+    {
+      "id": "vingadores-doomsday",
+      "title": "Vingadores: Doomsday",
+      "dateLabel": "16/12/2026",
+      "monthShort": "DEZ",
+      "timeLabel": "22:30",
+      "venue": "Sala 11 · Com os primos",
+      "format": "Legendado · 3D",
+      "poster": "cinema-13-vingadores-doomsday.jpg"
+    }
+  ]
+}

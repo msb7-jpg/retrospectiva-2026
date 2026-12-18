@@ -174,3 +174,22 @@ export interface FutureData {
   musicId: string;
   chapters: FutureChapter[];
 }
+
+export interface CinemaMovie {
+  id: string;
+  title: string;
+  dateLabel: string;
+  monthShort: string;
+  timeLabel?: string;
+  venue?: string;
+  format?: string;
+  poster: string;
+}
+
+export interface CinemaData {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  musicId: string;
+  movies: CinemaMovie[];
+}

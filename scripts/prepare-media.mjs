@@ -150,12 +150,13 @@ export async function prepareMedia(options = {}) {
 
   // Validate references inside content/*.json
   const warnings = [];
-  const [config, music, timeline, quiz, future] = await Promise.all([
+  const [config, music, timeline, quiz, future, cinema] = await Promise.all([
     readJson(path.join(contentDir, 'config.json')),
     readJson(path.join(contentDir, 'music.json')),
     readJson(path.join(contentDir, 'timeline.json')),
     readJson(path.join(contentDir, 'quiz.json')),
     readJson(path.join(contentDir, 'future.json')),
+    readJson(path.join(contentDir, 'cinema.json')),
   ]);
 
   const trackIds = new Set(music.map((t) => t.id));
@@ -194,6 +195,15 @@ export async function prepareMedia(options = {}) {
   for (const ch of future.chapters ?? []) {
     if (ch.photo && !photosManifest[ch.photo]) {
       warnings.push(`future.json ("${ch.id}"): foto "${ch.photo}" não encontrada em content/photos/`);
+    }
+  }
+
+  if (cinema.musicId && !trackIds.has(cinema.musicId)) {
+    warnings.push(`cinema.json: musicId "${cinema.musicId}" não encontrado em content/music.json`);
+  }
+  for (const movie of cinema.movies ?? []) {
+    if (!photosManifest[movie.poster]) {
+      warnings.push(`cinema.json ("${movie.id}"): pôster "${movie.poster}" não encontrado em content/photos/`);
     }
   }
 

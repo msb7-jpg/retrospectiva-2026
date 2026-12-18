@@ -1,5 +1,6 @@
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import cinemaRaw from '../content/cinema.json';
 import configRaw from '../content/config.json';
 import futureRaw from '../content/future.json';
 import musicRaw from '../content/music.json';
@@ -10,6 +11,7 @@ import { MusicPill } from './components/MusicPill';
 import { PasscodeGate } from './components/PasscodeGate';
 import { PhotoLightbox, type LightboxPhoto } from './components/PhotoLightbox';
 import { ProgressBar } from './components/ProgressBar';
+import { CinemaSlide } from './components/slides/CinemaSlide';
 import { ClosingSlide } from './components/slides/ClosingSlide';
 import { FutureSlide } from './components/slides/FutureSlide';
 import { InlineQuizSlide } from './components/slides/InlineQuizSlide';
@@ -20,6 +22,7 @@ import { TimelineSlide } from './components/slides/TimelineSlide';
 import { WrappedSlide } from './components/slides/WrappedSlide';
 import { audioEngine } from './lib/audioEngine';
 import type {
+  CinemaData,
   FutureData,
   MusicTrack,
   QuizQuestion,
@@ -33,6 +36,7 @@ const config = configRaw as SiteConfig;
 const musicTracks = musicRaw as MusicTrack[];
 const wrappedData = wrappedRaw as WrappedData;
 const timelineItems = timelineRaw as TimelineItem[];
+const cinemaData = cinemaRaw as CinemaData;
 const quizQuestions = quizRaw as QuizQuestion[];
 const futureData = futureRaw as FutureData;
 
@@ -53,7 +57,7 @@ interface PersistedState {
   passcodeUnlocked: boolean;
 }
 
-const TOTAL_ACTS = 5;
+const TOTAL_ACTS = 6;
 const STORAGE_KEY = 'discovery-day-state-v1';
 
 const INLINE_QUESTION =
@@ -115,9 +119,18 @@ function buildSlides(): SlideMeta[] {
   }
 
   list.push({
-    id: 'quiz-deck',
+    id: 'cinema',
     actIndex: 3,
-    actLabel: 'Ato IV · Quiz do Casal',
+    actLabel: 'Ato IV · Nosso Cinema',
+    theme: 'dark',
+    themeColor: '#171412',
+    musicId: cinemaData.musicId,
+  });
+
+  list.push({
+    id: 'quiz-deck',
+    actIndex: 4,
+    actLabel: 'Ato V · Quiz do Casal',
     theme: 'light',
     themeColor: '#F2EAE0',
     musicId: 'quiz',
@@ -125,8 +138,8 @@ function buildSlides(): SlideMeta[] {
 
   list.push({
     id: 'future',
-    actIndex: 4,
-    actLabel: 'Ato V · Próximos Capítulos',
+    actIndex: 5,
+    actLabel: 'Ato VI · Próximos Capítulos',
     theme: 'dark',
     themeColor: '#171412',
     musicId: futureData.musicId,
@@ -134,8 +147,8 @@ function buildSlides(): SlideMeta[] {
 
   list.push({
     id: 'closing',
-    actIndex: 4,
-    actLabel: 'Ato V · Carta Final',
+    actIndex: 5,
+    actLabel: 'Ato VI · Carta Final',
     theme: 'light',
     themeColor: '#FAF6F0',
     musicId: config.closing.musicId,
@@ -544,7 +557,29 @@ export function App() {
                 );
               })}
 
-              {/* Act IV: Quiz Deck */}
+              {/* Act IV: Nosso Cinema 2026 */}
+              {(() => {
+                const idx = slideCursor++;
+                return (
+                  <div
+                    key="cinema"
+                    data-slide-index={idx}
+                    ref={(el) => {
+                      slideRefs.current[idx] = el;
+                    }}
+                  >
+                    <CinemaSlide
+                      cinema={cinemaData}
+                      isActive={activeIndex === idx}
+                      isNearActive={Math.abs(activeIndex - idx) <= 1}
+                      lightboxOpen={lightboxPhoto !== null}
+                      onOpenPhoto={setLightboxPhoto}
+                    />
+                  </div>
+                );
+              })()}
+
+              {/* Act V: Quiz Deck */}
               {(() => {
                 const idx = slideCursor++;
                 return (
@@ -577,7 +612,7 @@ export function App() {
                 );
               })()}
 
-              {/* Act V: Future Chapters */}
+              {/* Act VI: Future Chapters */}
               {(() => {
                 const idx = slideCursor++;
                 return (
@@ -593,7 +628,7 @@ export function App() {
                 );
               })()}
 
-              {/* Act V: Closing Letter */}
+              {/* Act VI: Closing Letter */}
               {(() => {
                 const idx = slideCursor++;
                 return (
@@ -608,7 +643,7 @@ export function App() {
                       config={config}
                       isActive={activeIndex === idx}
                       onRestart={() => scrollToSlide(0)}
-                      onJumpToQuiz={() => jumpToAct(3)}
+                      onJumpToQuiz={() => jumpToAct(4)}
                     />
                   </div>
                 );
