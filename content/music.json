@@ -121,6 +121,17 @@
     "synthMood": "dreamy"
   },
   {
+    "id": "cinema",
+    "title": "Off the Wall",
+    "artist": "Michael Jackson",
+    "file": "17-off-the-wall.mp3",
+    "startTime": 0,
+    "endTime": null,
+    "clipStart": 164,
+    "clipDuration": 46,
+    "synthMood": "upbeat"
+  },
+  {
     "id": "quiz",
     "title": "Me Namora",
     "artist": "Edu Ribeiro",
