@@ -6,25 +6,25 @@
   "chapters": [
     {
       "id": "viagem-paris",
-      "title": "Viagem a Paris",
+      "title": "Viagens",
       "yearLabel": "Próximo carimbo",
-      "whisperedNote": "Um café olhando a Torre Eiffel — e a certeza de rodar o mundo com você.",
+      "whisperedNote": "Um cafezinho olhando a Torre Eiffel (Dps da lua de mel...) e a felicidade de fazer os planos com vc.",
       "photo": "futuro-paris.png",
       "palette": ["#8FB4D8", "#C79A5B", "#E6D8C5"]
     },
     {
       "id": "nosso-cachorro",
-      "title": "Nosso Cachorro",
+      "title": "Nosso Doginho",
       "yearLabel": "Raça em debate...",
-      "whisperedNote": "A gente ainda não decidiu a raça... mas olha essa silhueta suspeita de salsicha 👀🐶",
+      "whisperedNote": "Mas a gente ainda não decidiu a raça... 👀",
       "photo": "futuro-cachorro.png",
       "palette": ["#D8C8B8", "#C79A5B", "#8CA7B5"]
     },
     {
       "id": "nossa-familia",
-      "title": "Nossa Família",
+      "title": "Aurorinha, Albertinho e ... ?",
       "yearLabel": "Capítulo mais lindo",
-      "whisperedNote": "A casa cheia de risada, bagunça boa e muito amor — do jeitinho que a gente sonha.",
+      "whisperedNote": "3 Cotoquinho correndo pela casa, e uma menininha ciumentinha igual a mãe.",
       "photo": "futuro-familia.jpeg",
       "palette": ["#E9C9C0", "#D1655B", "#F3DEC4"]
     }
